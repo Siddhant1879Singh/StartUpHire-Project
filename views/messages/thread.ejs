@@ -1,0 +1,32 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="card shadow-sm border-0 p-4">
+  <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+    <div>
+      <h1 class="h5 fw-bold mb-0">Chat: <%= gig.title %></h1>
+      <small class="text-muted"><%= gig.startupId.name %></small>
+    </div>
+    <a href="/messages" class="btn btn-sm btn-outline-secondary">&larr; Inbox</a>
+  </div>
+
+  <div class="mb-3" style="max-height: 420px; overflow-y: auto;">
+    <% if (!messages.length) { %>
+      <p class="text-muted text-center py-4">No messages yet. Say hello below!</p>
+    <% } %>
+    <% messages.forEach(m => { const mine = m.senderId?._id?.toString() === currentUser._id.toString(); %>
+      <div class="message-bubble <%= mine ? 'message-mine' : 'message-other' %>">
+        <div class="small opacity-75 mb-1">
+          <strong><%= mine ? 'You' : (m.senderId?.username || 'User') %></strong>
+          &bull; <%= new Date(m.timestamp).toLocaleString() %>
+        </div>
+        <div><%= m.content %></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <form action="/messages/gig/<%= gig._id %>" method="POST" class="d-flex gap-2">
+    <input type="hidden" name="receiverId" value="<%= recipientUserId %>" />
+    <input type="text" name="content" class="form-control" placeholder="Type your message..." required maxlength="2000" />
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>

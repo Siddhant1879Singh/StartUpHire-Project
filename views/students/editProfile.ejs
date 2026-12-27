@@ -1,0 +1,38 @@
+<% layout('students/layout') %>
+<div class="card shadow-sm border-0 p-4">
+  <h1 class="h4 fw-bold mb-3">Edit Student Profile</h1>
+  <form action="/students/<%= studentId %>/editProfile" method="POST" class="validated-form" novalidate>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" type="text" id="name" name="name" value="<%= student.name %>" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="institute">Institute</label>
+        <input class="form-control" type="text" id="institute" name="institute" value="<%= student.institute || '' %>" required />
+      </div>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="<%= student.email %>" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="portfolio">Portfolio URL</label>
+        <input class="form-control" type="url" id="portfolio" name="portfolio" value="<%= student.portfolio || '' %>" placeholder="https://github.com/..." />
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label d-block">Skills</label>
+      <div class="skill-buttons">
+        <% skillsList.forEach(skill => { const checked = (student.skills || []).includes(skill); %>
+          <label class="skill-toggle">
+            <input type="checkbox" name="skills" value="<%= skill %>" <%= checked ? 'checked' : '' %> />
+            <span><%= skill %></span>
+          </label>
+        <% }) %>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+  </form>
+</div>

@@ -1,0 +1,29 @@
+<% layout('startups/layout.ejs') %>
+<div class="card shadow-sm border-0 p-4">
+  <h1 class="h4 fw-bold mb-3">Edit Startup Profile</h1>
+  <form action="/startups/<%= startupId %>/editProfile" method="POST" class="validated-form" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="name">Startup Name</label>
+      <input class="form-control" type="text" id="name" name="name" value="<%= startup.name %>" required />
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email" value="<%= startup.email %>" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="industry">Industry</label>
+        <input class="form-control" type="text" id="industry" name="industry" value="<%= startup.industry || 'Technology' %>" />
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="website">Website</label>
+      <input class="form-control" type="url" id="website" name="website" value="<%= startup.website || '' %>" placeholder="https://example.com" />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="description">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="4"><%= startup.description || '' %></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+  </form>
+</div>

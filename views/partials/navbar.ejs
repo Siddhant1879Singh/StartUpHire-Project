@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">Gignite <span class="badge bg-primary ms-1">StartUpHire</span></a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/gigs">Gigs</a></li>
+        <li class="nav-item"><a class="nav-link" href="/startups/all">Startups</a></li>
+        <li class="nav-item"><a class="nav-link" href="/students/all">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="/resources">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="/aboutus">About Us</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <% if (!currentUser) { %>
+          <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm ms-lg-2" href="/register">Register</a></li>
+        <% } else { %>
+          <% if (currentProfile) { %>
+            <li class="nav-item">
+              <a class="nav-link" href="/<%= currentUser.type === 'startup' ? 'startups' : 'students' %>/<%= currentProfile._id %>">
+                Dashboard
+              </a>
+            </li>
+          <% } %>
+          <li class="nav-item"><a class="nav-link" href="/messages">Messages</a></li>
+          <li class="nav-item"><a class="nav-link" href="/payments">Escrow Wallet</a></li>
+          <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-lg-2" href="/logout">Logout</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

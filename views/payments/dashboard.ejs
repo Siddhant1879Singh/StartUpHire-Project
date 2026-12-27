@@ -1,0 +1,80 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Escrow Payment Wallet</h1>
+    <small class="text-muted">
+      Gateway: <strong><%= gatewayInfo.activeGateway.toUpperCase() %></strong> &bull;
+      Signature: <code><%= gatewayInfo.signatureAlgorithm %></code> &bull;
+      Platform Fee: <%= gatewayInfo.platformFeePercent %>%
+    </small>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Held in Escrow</div>
+      <div class="stat-value text-primary">&#8377;<%= totals.escrowHeld.toLocaleString() %></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted"><%= currentUser.type === 'student' ? 'Net Payouts Earned' : 'Total Released' %></div>
+      <div class="stat-value text-success">&#8377;<%= totals.released.toLocaleString() %></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Platform Fees</div>
+      <div class="stat-value">&#8377;<%= totals.fees.toLocaleString() %></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Refunded / Failed</div>
+      <div class="stat-value text-danger">&#8377;<%= totals.refunded.toLocaleString() %> <small class="fs-6 text-muted">(<%= totals.failedCount %> failed)</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Receipt / Order</th>
+          <th>Gig</th>
+          <th>Method</th>
+          <th>Gross</th>
+          <th>Fee</th>
+          <th>Net Payout</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!payments.length) { %>
+          <tr><td colspan="8" class="text-center text-muted py-4">No escrow transactions yet.</td></tr>
+        <% } %>
+        <% payments.forEach(p => { %>
+          <tr>
+            <td>
+              <div class="fw-semibold small"><%= p.receiptNumber || '-' %></div>
+              <code class="small text-muted"><%= p.orderId %></code>
+            </td>
+            <td><%= p.gigId?.title || 'Deleted Gig' %></td>
+            <td class="text-uppercase small"><%= p.method.replace('_', ' ') %></td>
+            <td class="fw-semibold">&#8377;<%= p.amount.toLocaleString() %></td>
+            <td class="text-muted small">&#8377;<%= p.platformFee.toLocaleString() %></td>
+            <td class="text-success fw-semibold">&#8377;<%= p.netPayout.toLocaleString() %></td>
+            <td><span class="status-badge status-<%= p.status %>"><%= p.status.replace('_', ' ') %></span></td>
+            <td>
+              <a href="/payments/<%= p._id %>/receipt" class="btn btn-sm btn-outline-primary">Receipt</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

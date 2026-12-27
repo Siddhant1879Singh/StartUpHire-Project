@@ -1,0 +1,58 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="receipt-card shadow-sm">
+      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+        <div>
+          <span class="status-badge status-<%= payment.status %>"><%= payment.status.replace('_', ' ') %></span>
+          <h1 class="h4 fw-bold mt-2 mb-0">Escrow Payment Receipt</h1>
+          <small class="text-muted">Receipt #: <strong><%= payment.receiptNumber %></strong></small>
+        </div>
+        <div class="text-end">
+          <div class="fs-3 fw-bold">&#8377;<%= payment.amount.toLocaleString() %></div>
+          <small class="text-muted"><%= payment.currency %> &bull; <%= payment.gateway.toUpperCase() %></small>
+        </div>
+      </div>
+
+      <div class="row g-3 small mb-4">
+        <div class="col-md-6"><strong>Order ID:</strong> <code><%= payment.orderId %></code></div>
+        <div class="col-md-6"><strong>Payment ID:</strong> <code><%= payment.paymentId || 'Pending' %></code></div>
+        <div class="col-md-6"><strong>Gig:</strong> <%= payment.gigId?.title || 'N/A' %></div>
+        <div class="col-md-6"><strong>Method:</strong> <span class="text-uppercase"><%= payment.method.replace('_', ' ') %></span></div>
+        <div class="col-md-6"><strong>Startup:</strong> <%= payment.startupId?.name || 'N/A' %></div>
+        <div class="col-md-6"><strong>Student:</strong> <%= payment.studentId?.name || 'Unassigned yet' %></div>
+        <div class="col-md-4"><strong>Platform Fee:</strong> &#8377;<%= payment.platformFee.toLocaleString() %></div>
+        <div class="col-md-4"><strong>Student Net Payout:</strong> <span class="text-success fw-bold">&#8377;<%= payment.netPayout.toLocaleString() %></span></div>
+        <div class="col-md-4"><strong>HMAC Signature:</strong> <code title="<%= payment.signature %>"><%= payment.signature ? payment.signature.slice(0, 14) + '...' : 'N/A' %></code></div>
+      </div>
+
+      <% if (currentUser.type === 'startup' && payment.status === 'escrow_held') { %>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <form action="/payments/<%= payment._id %>/release" method="POST">
+            <button type="submit" class="btn btn-success">Release Payout to Student</button>
+          </form>
+          <form action="/payments/<%= payment._id %>/refund" method="POST">
+            <input type="hidden" name="reason" value="Refund requested from receipt view" />
+            <button type="submit" class="btn btn-outline-danger">Refund Escrow</button>
+          </form>
+        </div>
+      <% } %>
+
+      <h2 class="h6 fw-bold border-top pt-3">Audit Trail</h2>
+      <ul class="list-group list-group-flush small">
+        <% (payment.auditLog || []).forEach(entry => { %>
+          <li class="list-group-item px-0 d-flex justify-content-between">
+            <span><strong><%= entry.event %></strong> &mdash; <%= entry.note %></span>
+            <span class="text-muted"><%= new Date(entry.timestamp).toLocaleString() %></span>
+          </li>
+        <% }) %>
+      </ul>
+
+      <div class="mt-4 d-flex gap-2">
+        <a href="/payments" class="btn btn-outline-dark btn-sm">&larr; Back to Wallet</a>
+        <button onclick="window.print()" class="btn btn-outline-primary btn-sm">Print Receipt</button>
+      </div>
+    </div>
+  </div>
+</div>

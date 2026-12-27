@@ -1,0 +1,18 @@
+<% layout('layouts/boilerplate') %>
+<div>
+  <h2>👤 Name: <%= student.name %></h2>
+  <p>💼 Skills: <%= student.skills.join(", ") %></p>
+  <% if (student.portfolio) { %>
+    <p>📎 Portfolio: <a href="<%= student.portfolio %>" target="_blank">View Projects</a></p>
+  <% } %>
+  <% if (student.resume) { %>
+    <p>📄 Resume: <a href="<%= student.resume %>" target="_blank">Download</a></p>
+  <% } %>
+  <h3>⭐ Reviews:</h3>
+  <ul>
+    <% reviews.forEach(review => { %>
+      <li>"<%= review.comment %>" – <%= review.startupId?.name || 'Unknown Startup' %></li>
+    <% }) %>
+  </ul>
+  <p>📈 Average Rating: ★<%= student.averageRating || 'N/A' %> from <%= reviews.length %> projects</p>
+</div>

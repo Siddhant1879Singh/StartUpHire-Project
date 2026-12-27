@@ -1,0 +1,34 @@
+<% layout('layouts/boilerplate') %>
+
+<h1 class="fw-bold mb-3">Skills &amp; Career Resources</h1>
+<p class="text-muted">Browse gigs filtered directly by any of our <%= skillsList.length %> supported technical skills.</p>
+<div class="card shadow-sm border-0 p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Filter Gigs by Skill</h2>
+  <div class="d-flex flex-wrap gap-2">
+    <% skillsList.forEach(skill => { %>
+      <a class="btn btn-outline-primary btn-sm" href="/gigs?skill=<%= encodeURIComponent(skill) %>"><%= skill %></a>
+    <% }) %>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="stat-card">
+      <h3 class="h6 fw-bold">For Students</h3>
+      <ul class="small mb-0">
+        <li>Upload your resume in PDF/DOC format directly from your dashboard.</li>
+        <li>Keep your portfolio link and skill tags updated to stand out.</li>
+        <li>All accepted gigs are backed by escrow funds prior to payout release.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="stat-card">
+      <h3 class="h6 fw-bold">For Startups</h3>
+      <ul class="small mb-0">
+        <li>Fund gig escrow before onboarding to guarantee student commitment.</li>
+        <li>Review deliverables in one place and release or request revisions cleanly.</li>
+        <li>Leave verified reviews to build community trust scores.</li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<% layout('startups/layout.ejs') %>
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h1 class="h4 fw-bold mb-0"><%= gig ? `Applications: ${gig.title}` : 'All Applications' %></h1>
+  <div class="btn-group btn-group-sm">
+    <a href="/startups/<%= startupId %>/applications" class="btn btn-outline-secondary <%= !selectedStatus ? 'active' : '' %>">All</a>
+    <a href="/startups/<%= startupId %>/applications?status=pending" class="btn btn-outline-secondary <%= selectedStatus === 'pending' ? 'active' : '' %>">Pending</a>
+    <a href="/startups/<%= startupId %>/applications?status=shortlisted" class="btn btn-outline-secondary <%= selectedStatus === 'shortlisted' ? 'active' : '' %>">Shortlisted</a>
+    <a href="/startups/<%= startupId %>/applications?status=accepted" class="btn btn-outline-secondary <%= selectedStatus === 'accepted' ? 'active' : '' %>">Accepted</a>
+  </div>
+</div>
+<div class="card shadow-sm border-0">
+  <div class="list-group list-group-flush">
+    <% if (!applications.length) { %>
+      <div class="p-4 text-center text-muted">No applications found.</div>
+    <% } %>
+    <% applications.forEach(app => { %>
+      <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h6 class="fw-bold mb-0"><%= app.studentId?.name || 'Student' %></h6>
+          <div class="small text-muted">
+            Gig: <%= app.gigId?.title || 'Gig' %> &bull;
+            Applied <%= new Date(app.appliedAt).toDateString() %>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-badge status-<%= app.status %>"><%= app.status %></span>
+          <a href="/startups/<%= startupId %>/applications/<%= app._id %>" class="btn btn-sm btn-outline-primary">Review</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>

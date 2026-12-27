@@ -1,0 +1,44 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 fw-bold mb-0">Escrow Checkout</h1>
+        <span class="badge bg-info text-dark text-uppercase"><%= gatewayInfo.activeGateway %> Mode</span>
+      </div>
+      <div class="bg-light rounded p-3 mb-3">
+        <h2 class="h6 fw-bold mb-1"><%= gig.title %></h2>
+        <p class="small text-muted mb-2">Startup: <%= startup.name %></p>
+        <div class="d-flex justify-content-between small"><span>Gig Budget (Gross)</span><strong>&#8377;<%= split.amount.toLocaleString() %></strong></div>
+        <div class="d-flex justify-content-between small text-muted"><span>Platform Escrow Fee (<%= split.feePercent %>%)</span><span>&#8377;<%= split.platformFee.toLocaleString() %></span></div>
+        <hr class="my-2" />
+        <div class="d-flex justify-content-between fw-bold"><span>Student Net Payout on Release</span><span class="text-success">&#8377;<%= split.netPayout.toLocaleString() %></span></div>
+      </div>
+
+      <form action="/payments/charge" method="POST" class="validated-form" novalidate>
+        <input type="hidden" name="gigId" value="<%= gig._id %>" />
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Payment Method</label>
+          <select name="method" class="form-select">
+            <option value="upi">UPI (Instant Escrow Hold)</option>
+            <option value="card">Credit / Debit Card</option>
+            <option value="netbanking">Net Banking</option>
+            <option value="wallet">Wallet</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Test Card Last 4 Digits (Optional)</label>
+          <input type="text" name="cardLast4" maxlength="4" class="form-control" placeholder="4242 (success) or 0000 (simulate decline)" />
+          <div class="form-text">Sandbox tip: enter <code>0000</code> to test decline handling, or leave blank / <code>4242</code> to fund escrow with HMAC-SHA256 verification.</div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 btn-lg fw-semibold">
+          Fund &#8377;<%= split.amount.toLocaleString() %> Into Escrow
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

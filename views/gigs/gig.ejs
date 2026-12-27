@@ -1,0 +1,43 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="card shadow-sm border-0 p-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+    <div>
+      <span class="status-badge status-<%= gig.status %>"><%= gig.status.replace('_', ' ') %></span>
+      <h1 class="h3 fw-bold mt-2 mb-1"><%= gig.title %></h1>
+      <p class="text-muted mb-0">
+        Offered by <a href="/startups/<%= gig.startupId._id %>"><%= gig.startupId.name %></a>
+        &bull; <%= gig.startupId.industry %>
+      </p>
+    </div>
+    <div class="text-end">
+      <div class="fs-3 fw-bold text-success">&#8377;<%= gig.budget.toLocaleString() %></div>
+      <small class="text-muted">Deadline: <%= new Date(gig.deadline).toDateString() %></small>
+    </div>
+  </div>
+
+  <% if (existingPayment) { %>
+    <div class="alert alert-success py-2 small">
+      Escrow status: <strong class="text-uppercase"><%= existingPayment.status.replace('_', ' ') %></strong>
+      (&#8377;<%= existingPayment.amount.toLocaleString() %> protected)
+    </div>
+  <% } %>
+
+  <p class="mb-3"><%= gig.description %></p>
+  <div class="mb-4">
+    <h6 class="fw-bold">Required Skills</h6>
+    <% (gig.skillsReq || []).forEach(skill => { %>
+      <span class="skill-badge"><%= skill %></span>
+    <% }) %>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2">
+    <% if (currentUser && currentUser.type === 'student' && gig.status === 'open') { %>
+      <form action="/startups/<%= gig.startupId._id %>/gigs/<%= gig._id %>/apply" method="POST">
+        <button type="submit" class="btn btn-primary">Apply Now</button>
+      </form>
+    <% } %>
+    <a href="/messages/gig/<%= gig._id %>" class="btn btn-outline-secondary">Message Startup</a>
+    <a href="/startups/<%= gig.startupId._id %>" class="btn btn-outline-dark">View Startup Profile</a>
+  </div>
+</div>

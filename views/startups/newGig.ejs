@@ -1,0 +1,36 @@
+<% layout('startups/layout.ejs') %>
+<div class="card shadow-sm border-0 p-4">
+  <h1 class="h4 fw-bold mb-3">Post a New Gig</h1>
+  <form action="/startups/<%= startupId %>/postGig" class="validated-form" method="POST" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="title">Gig Title</label>
+      <input class="form-control" type="text" id="title" name="title" placeholder="e.g. Build React Analytics Dashboard" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="description">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label" for="budget">Budget (&#8377; INR)</label>
+        <input class="form-control" type="number" id="budget" name="budget" min="100" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="deadline">Deadline</label>
+        <input class="form-control" type="date" id="deadline" name="deadline" required />
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label d-block">Required Skills</label>
+      <div class="skill-buttons">
+        <% skillsList.forEach(skill => { %>
+          <label class="skill-toggle">
+            <input type="checkbox" name="skills" value="<%= skill %>" />
+            <span><%= skill %></span>
+          </label>
+        <% }) %>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-success btn-lg">Publish Gig</button>
+  </form>
+</div>

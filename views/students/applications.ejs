@@ -1,0 +1,24 @@
+<% layout('students/layout') %>
+<h1 class="h4 fw-bold mb-3">Your Applications</h1>
+<div class="card shadow-sm border-0">
+  <div class="list-group list-group-flush">
+    <% if (!applications.length) { %>
+      <div class="p-4 text-center text-muted">You haven't applied to any gigs yet. <a href="/gigs">Browse gigs</a>.</div>
+    <% } %>
+    <% applications.forEach(app => { %>
+      <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h6 class="fw-bold mb-0">
+            <a href="/gigs/<%= app.gigId?._id %>" class="text-decoration-none text-dark"><%= app.gigId?.title || 'Gig' %></a>
+          </h6>
+          <div class="small text-muted">
+            <%= app.gigId?.startupId?.name || 'Startup' %> &bull;
+            &#8377;<%= app.gigId?.budget?.toLocaleString() || '0' %> &bull;
+            Applied <%= new Date(app.appliedAt).toDateString() %>
+          </div>
+        </div>
+        <span class="status-badge status-<%= app.status %>"><%= app.status %></span>
+      </div>
+    <% }) %>
+  </div>
+</div>

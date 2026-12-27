@@ -1,0 +1,32 @@
+<% layout('startups/layout.ejs') %>
+<div class="card shadow-sm border-0 p-4">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+      <h1 class="h4 fw-bold mb-1"><%= application.gigId?.title %></h1>
+      <p class="mb-0 text-muted">
+        Applicant: <strong><%= application.studentId?.name %></strong>
+        (<a href="/students/<%= application.studentId?._id %>">View Profile</a>)
+      </p>
+    </div>
+    <span class="status-badge status-<%= application.status %>"><%= application.status %></span>
+  </div>
+
+  <div class="bg-light p-3 rounded mb-3">
+    <strong>Cover Letter:</strong>
+    <p class="mb-0 mt-1"><%= application.coverLetter || 'No cover letter provided.' %></p>
+  </div>
+
+  <form action="/startups/<%= startupId %>/applications/<%= application._id %>/status" method="POST" class="d-flex flex-wrap gap-2">
+    <button name="status" value="shortlisted" class="btn btn-outline-primary">Shortlist</button>
+    <button name="status" value="accepted" class="btn btn-success">Accept &amp; Assign Gig</button>
+    <button name="status" value="rejected" class="btn btn-outline-danger">Reject</button>
+    <a href="/messages/gig/<%= application.gigId?._id %>?to=<%= application.studentId?.user %>" class="btn btn-outline-secondary">Message Applicant</a>
+  </form>
+
+  <% if (payment) { %>
+    <div class="alert alert-info mt-3 mb-0 small d-flex justify-content-between align-items-center">
+      <span>Escrow Status: <strong><%= payment.status.replace('_', ' ') %></strong> (&#8377;<%= payment.amount.toLocaleString() %>)</span>
+      <a href="/payments/<%= payment._id %>/receipt" class="btn btn-sm btn-outline-dark">Receipt</a>
+    </div>
+  <% } %>
+</div>

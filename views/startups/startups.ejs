@@ -1,0 +1,41 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Startups</h1>
+    <small class="text-muted"><%= pagination.total %> registered startups</small>
+  </div>
+  <form method="GET" action="/startups/all" class="d-flex gap-2">
+    <select name="industry" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">All Industries</option>
+      <% industries.forEach(ind => { %>
+        <option value="<%= ind %>" <%= selectedIndustry === ind ? 'selected' : '' %>><%= ind %></option>
+      <% }) %>
+    </select>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  <% startups.forEach(startup => { %>
+    <div class="col-md-6 col-lg-4">
+      <div class="gig-card">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="badge bg-light text-dark border"><%= startup.industry %></span>
+          <span class="text-warning fw-semibold small">&#9733; <%= startup.averageRating || 'New' %></span>
+        </div>
+        <h2 class="h6 fw-bold mt-2"><%= startup.name %></h2>
+        <p class="small text-muted flex-grow-1"><%= (startup.description || '').slice(0, 110) %></p>
+        <a href="/startups/<%= startup._id %>" class="btn btn-sm btn-outline-primary mt-2">View Startup</a>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (pagination.totalPages > 1) { %>
+  <nav>
+    <ul class="pagination justify-content-center">
+      <li class="page-item <%= pagination.page <= 1 ? 'disabled' : '' %>"><a class="page-link" href="/startups/all?page=<%= pagination.page - 1 %>&industry=<%= encodeURIComponent(selectedIndustry) %>">Prev</a></li>
+      <li class="page-item disabled"><span class="page-link">Page <%= pagination.page %> / <%= pagination.totalPages %></span></li>
+      <li class="page-item <%= pagination.page >= pagination.totalPages ? 'disabled' : '' %>"><a class="page-link" href="/startups/all?page=<%= pagination.page + 1 %>&industry=<%= encodeURIComponent(selectedIndustry) %>">Next</a></li>
+    </ul>
+  </nav>
+<% } %>

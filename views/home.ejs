@@ -1,0 +1,72 @@
+<% layout('layouts/boilerplate') %>
+
+<section class="hero-section mb-4 shadow">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="badge bg-success mb-3">Escrow-Protected Campus Marketplace</span>
+      <h1 class="display-5 fw-bold mb-3">Connect Fast-Moving Startups with Top Student Builders</h1>
+      <p class="lead mb-4 opacity-90">
+        Post micro-internships and freelance gigs, shortlist talent by skills, collaborate over threaded messaging,
+        and settle payouts securely through our HMAC-SHA256 escrow payment gateway.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="/gigs" class="btn btn-light btn-lg fw-semibold">Explore Gigs</a>
+        <a href="/register" class="btn btn-outline-light btn-lg">Join Free</a>
+      </div>
+    </div>
+    <div class="col-lg-4 mt-4 mt-lg-0">
+      <div class="row g-3 text-dark">
+        <div class="col-6">
+          <div class="stat-card text-center">
+            <div class="stat-value"><%= stats.gigCount.toLocaleString() %></div>
+            <div class="small text-muted">Total Gigs</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-card text-center">
+            <div class="stat-value"><%= stats.startupCount.toLocaleString() %></div>
+            <div class="small text-muted">Startups</div>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="stat-card text-center">
+            <div class="stat-value"><%= stats.studentCount.toLocaleString() %></div>
+            <div class="small text-muted">Verified Students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold mb-0">Latest Open Gigs</h2>
+    <a href="/gigs" class="btn btn-sm btn-outline-primary">View All &rarr;</a>
+  </div>
+  <div class="row g-3">
+    <% if (!latestGigs.length) { %>
+      <div class="col-12"><div class="alert alert-info">No gigs posted yet. Run <code>npm run seed</code> to populate sample gigs.</div></div>
+    <% } %>
+    <% latestGigs.forEach(gig => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="gig-card">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="status-badge status-<%= gig.status %>"><%= gig.status.replace('_', ' ') %></span>
+            <span class="fw-bold text-success">&#8377;<%= gig.budget.toLocaleString() %></span>
+          </div>
+          <h3 class="h6 fw-bold mb-1">
+            <a class="text-decoration-none text-dark" href="/startups/<%= gig.startupId._id %>/gigs/<%= gig._id %>"><%= gig.title %></a>
+          </h3>
+          <p class="small text-muted mb-2"><%= gig.startupId.name %> &bull; <%= gig.startupId.industry %></p>
+          <p class="small flex-grow-1"><%= (gig.description || '').slice(0, 110) %>...</p>
+          <div class="mt-2">
+            <% (gig.skillsReq || []).slice(0, 3).forEach(s => { %>
+              <span class="skill-badge"><%= s %></span>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

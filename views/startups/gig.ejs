@@ -1,0 +1,57 @@
+<% layout('startups/layout.ejs') %>
+<div class="card shadow-sm border-0 p-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+    <div>
+      <span class="status-badge status-<%= gig.status %>"><%= gig.status.replace('_', ' ') %></span>
+      <h1 class="h3 fw-bold mt-2 mb-1"><%= gig.title %></h1>
+      <small class="text-muted">Deadline: <%= new Date(gig.deadline).toDateString() %> &bull; <%= gig.applicationCount || 0 %> applicants</small>
+    </div>
+    <div class="fs-3 fw-bold text-success">&#8377;<%= gig.budget.toLocaleString() %></div>
+  </div>
+
+  <p><%= gig.description %></p>
+
+  <div class="mb-3">
+    <h6 class="fw-bold">Required Skills</h6>
+    <% (gig.skillsReq || []).forEach(skill => { %>
+      <span class="skill-badge"><%= skill %></span>
+    <% }) %>
+  </div>
+
+  <% if (gig.assignedStudentId) { %>
+    <div class="alert alert-info py-2 small">
+      Assigned Student: <strong><%= gig.assignedStudentId.name %></strong>
+    </div>
+  <% } %>
+
+  <% if (existingPayment) { %>
+    <div class="alert alert-light border py-2 small d-flex justify-content-between align-items-center">
+      <span>Escrow Status: <span class="status-badge status-<%= existingPayment.status %>"><%= existingPayment.status.replace('_', ' ') %></span></span>
+      <% if (isOwner) { %>
+        <a href="/payments/<%= existingPayment._id %>/receipt" class="btn btn-sm btn-outline-primary">View Receipt</a>
+      <% } %>
+    </div>
+  <% } %>
+
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    <% if (isOwner) { %>
+      <a href="/startups/<%= startupId %>/gigs/<%= gig._id %>/applications" class="btn btn-primary">View Applications</a>
+      <% if (!existingPayment || !['escrow_held', 'released'].includes(existingPayment.status)) { %>
+        <a href="/payments/checkout/<%= gig._id %>" class="btn btn-success">Fund Escrow (&#8377;<%= gig.budget.toLocaleString() %>)</a>
+      <% } %>
+      <a href="/messages/gig/<%= gig._id %>" class="btn btn-outline-secondary">Open Chat</a>
+    <% } else if (currentUser && currentUser.type === 'student') { %>
+      <% if (hasApplied) { %>
+        <button class="btn btn-secondary" disabled>Already Applied</button>
+      <% } else if (gig.status === 'open') { %>
+        <form action="/startups/<%= startupId %>/gigs/<%= gig._id %>/apply" method="POST" class="d-flex gap-2 flex-wrap">
+          <input type="text" name="coverLetter" class="form-control" style="max-width: 320px;" placeholder="Short pitch / cover note..." />
+          <button type="submit" class="btn btn-primary">Apply Now</button>
+        </form>
+      <% } %>
+      <a href="/messages/gig/<%= gig._id %>" class="btn btn-outline-secondary">Message Startup</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-primary">Login to Apply</a>
+    <% } %>
+  </div>
+</div>

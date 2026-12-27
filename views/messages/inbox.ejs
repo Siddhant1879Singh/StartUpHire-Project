@@ -1,0 +1,25 @@
+<% layout('layouts/boilerplate') %>
+
+<h1 class="h3 fw-bold mb-3">Messages Inbox</h1>
+<div class="card shadow-sm border-0">
+  <% if (!threads.length) { %>
+    <div class="p-4 text-muted text-center">No message threads yet. Open any gig page to start a conversation.</div>
+  <% } else { %>
+    <div class="list-group list-group-flush">
+      <% threads.forEach(t => { %>
+        <a href="/messages/gig/<%= t.gig._id %>?to=<%= t.otherUserId %>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold"><%= t.gig.title %></div>
+            <div class="small text-muted"><%= t.gig.startupId?.name || '' %> &bull; <%= t.lastMessage.slice(0, 80) %></div>
+          </div>
+          <div class="text-end">
+            <% if (t.unreadCount > 0) { %>
+              <span class="badge bg-primary rounded-pill"><%= t.unreadCount %> new</span>
+            <% } %>
+            <div class="small text-muted"><%= new Date(t.lastTimestamp).toLocaleDateString() %></div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

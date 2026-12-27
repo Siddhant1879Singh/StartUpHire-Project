@@ -1,0 +1,47 @@
+<% layout('students/layout') %>
+<h1 class="h4 fw-bold mb-3">Submissions</h1>
+
+<% if (acceptedApps.length) { %>
+  <div class="card shadow-sm border-0 p-4 mb-4">
+    <h2 class="h6 fw-bold mb-3">Submit Deliverable for an Accepted Gig</h2>
+    <form action="/students/<%= studentId %>/submissions" method="POST" enctype="multipart/form-data" class="row g-2">
+      <div class="col-md-4">
+        <select name="gigId" class="form-select form-select-sm" required>
+          <% acceptedApps.forEach(app => { %>
+            <option value="<%= app.gigId._id %>"><%= app.gigId.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <input type="url" name="externalUrl" class="form-control form-control-sm" placeholder="GitHub / Drive deliverable URL" />
+      </div>
+      <div class="col-md-4">
+        <input type="file" name="deliverable" class="form-control form-control-sm" />
+      </div>
+      <div class="col-md-9">
+        <input type="text" name="notes" class="form-control form-control-sm" placeholder="Notes for startup reviewer..." />
+      </div>
+      <div class="col-md-3">
+        <button type="submit" class="btn btn-primary btn-sm w-100">Submit Work</button>
+      </div>
+    </form>
+  </div>
+<% } %>
+
+<div class="card shadow-sm border-0">
+  <div class="list-group list-group-flush">
+    <% if (!submissions.length) { %>
+      <div class="p-4 text-center text-muted">No submissions uploaded yet.</div>
+    <% } %>
+    <% submissions.forEach(s => { %>
+      <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+          <h6 class="fw-bold mb-0"><%= s.gigId?.title || 'Gig' %></h6>
+          <div class="small text-muted"><%= s.startupId?.name || 'Startup' %> &bull; <%= new Date(s.submittedAt).toLocaleString() %></div>
+          <a href="<%= s.fileUrl %>" target="_blank" class="small">View Deliverable &nearr;</a>
+        </div>
+        <span class="status-badge status-<%= s.status %>"><%= s.status.replace('_', ' ') %></span>
+      </div>
+    <% }) %>
+  </div>
+</div>

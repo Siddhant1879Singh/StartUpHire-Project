@@ -1,0 +1,204 @@
+:root {
+  --brand-primary: #2563eb;
+  --brand-dark: #0f172a;
+  --brand-accent: #10b981;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+}
+
+body {
+  background-color: var(--surface);
+  color: #1e293b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 3.5rem 2.5rem;
+}
+
+.dashboard-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .dashboard-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.sidebar-card nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
+}
+
+.sidebar-card nav li {
+  margin-bottom: 0.35rem;
+}
+
+.sidebar-card nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar-card nav a:hover {
+  background: #eff6ff;
+  color: var(--brand-primary);
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.skill-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: #eff6ff;
+  color: #1d4ed8;
+  margin: 0.15rem 0.15rem 0.15rem 0;
+}
+
+.skill-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-toggle input[type='checkbox'] {
+  display: none;
+}
+
+.skill-toggle span {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+.skill-toggle input[type='checkbox']:checked + span {
+  background-color: var(--brand-primary);
+  color: #fff;
+}
+
+.status-badge {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+}
+
+.status-open,
+.status-accepted,
+.status-released,
+.status-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-in_progress,
+.status-shortlisted,
+.status-escrow_held,
+.status-submitted {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-pending,
+.status-created,
+.status-revision_requested {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-rejected,
+.status-failed,
+.status-cancelled,
+.status-disputed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-completed,
+.status-refunded {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.gig-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.message-mine {
+  margin-left: auto;
+  background: var(--brand-primary);
+  color: #fff;
+}
+
+.message-other {
+  margin-right: auto;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.receipt-card {
+  background: #fff;
+  border: 2px dashed #cbd5e1;
+  border-radius: 1rem;
+  padding: 2rem;
+}

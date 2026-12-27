@@ -1,0 +1,102 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Explore Gigs</h1>
+    <small class="text-muted">Showing <%= gigs.length %> of <%= pagination.total.toLocaleString() %> matching gigs</small>
+  </div>
+</div>
+
+<form method="GET" action="/gigs" class="card shadow-sm border-0 p-3 mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold mb-1">Search</label>
+      <input type="text" name="q" class="form-control form-control-sm" placeholder="e.g. React API ML" value="<%= filters.q %>" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small fw-semibold mb-1">Skill</label>
+      <select name="skill" class="form-select form-select-sm">
+        <option value="">All Skills</option>
+        <% skillsList.forEach(s => { %>
+          <option value="<%= s %>" <%= filters.skill === s ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small fw-semibold mb-1">Status</label>
+      <select name="status" class="form-select form-select-sm">
+        <option value="">Any Status</option>
+        <option value="open" <%= filters.status === 'open' ? 'selected' : '' %>>Open</option>
+        <option value="in_progress" <%= filters.status === 'in_progress' ? 'selected' : '' %>>In Progress</option>
+        <option value="completed" <%= filters.status === 'completed' ? 'selected' : '' %>>Completed</option>
+      </select>
+    </div>
+    <div class="col-md-1">
+      <label class="form-label small fw-semibold mb-1">Min &#8377;</label>
+      <input type="number" name="minBudget" class="form-control form-control-sm" value="<%= filters.minBudget %>" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small fw-semibold mb-1">Sort</label>
+      <select name="sort" class="form-select form-select-sm">
+        <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="budget_desc" <%= filters.sort === 'budget_desc' ? 'selected' : '' %>>Highest Pay</option>
+        <option value="budget_asc" <%= filters.sort === 'budget_asc' ? 'selected' : '' %>>Lowest Pay</option>
+        <option value="deadline" <%= filters.sort === 'deadline' ? 'selected' : '' %>>Soonest Deadline</option>
+      </select>
+    </div>
+    <div class="col-md-2 d-flex gap-1">
+      <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Filter</button>
+      <a href="/gigs" class="btn btn-outline-secondary btn-sm">Reset</a>
+    </div>
+  </div>
+</form>
+
+<div class="row g-3 mb-4">
+  <% if (!gigs.length) { %>
+    <div class="col-12"><div class="alert alert-warning">No gigs match your current filters.</div></div>
+  <% } %>
+  <% gigs.forEach(gig => { %>
+    <div class="col-md-6 col-lg-4">
+      <div class="gig-card">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="status-badge status-<%= gig.status %>"><%= gig.status.replace('_', ' ') %></span>
+          <span class="fw-bold text-success">&#8377;<%= gig.budget.toLocaleString() %></span>
+        </div>
+        <h2 class="h6 fw-bold mb-1">
+          <a href="/startups/<%= gig.startupId?._id %>/gigs/<%= gig._id %>" class="text-decoration-none text-dark"><%= gig.title %></a>
+        </h2>
+        <p class="small text-muted mb-2">
+          <%= gig.startupId?.name || 'Startup' %>
+          <% if (gig.startupId?.averageRating) { %>&bull; &#9733; <%= gig.startupId.averageRating %><% } %>
+        </p>
+        <p class="small flex-grow-1"><%= (gig.description || '').slice(0, 120) %>...</p>
+        <div class="mb-2">
+          <% (gig.skillsReq || []).slice(0, 4).forEach(s => { %>
+            <span class="skill-badge"><%= s %></span>
+          <% }) %>
+        </div>
+        <div class="d-flex justify-content-between align-items-center small text-muted pt-2 border-top">
+          <span><%= gig.applicationCount || 0 %> applicants</span>
+          <a href="/startups/<%= gig.startupId?._id %>/gigs/<%= gig._id %>" class="btn btn-sm btn-outline-primary">Details</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<% if (pagination.totalPages > 1) { %>
+  <% const qsBase = `q=${encodeURIComponent(filters.q)}&skill=${encodeURIComponent(filters.skill)}&status=${encodeURIComponent(filters.status)}&minBudget=${encodeURIComponent(filters.minBudget)}&sort=${encodeURIComponent(filters.sort)}`; %>
+  <nav aria-label="Gigs pagination">
+    <ul class="pagination justify-content-center">
+      <li class="page-item <%= pagination.page <= 1 ? 'disabled' : '' %>">
+        <a class="page-link" href="/gigs?page=<%= pagination.page - 1 %>&<%= qsBase %>">Prev</a>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link">Page <%= pagination.page %> / <%= pagination.totalPages %></span>
+      </li>
+      <li class="page-item <%= pagination.page >= pagination.totalPages ? 'disabled' : '' %>">
+        <a class="page-link" href="/gigs?page=<%= pagination.page + 1 %>&<%= qsBase %>">Next</a>
+      </li>
+    </ul>
+  </nav>
+<% } %>

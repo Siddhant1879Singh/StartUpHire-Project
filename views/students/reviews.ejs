@@ -1,0 +1,61 @@
+<% layout('students/layout') %>
+<h1 class="h4 fw-bold mb-3">Reviews</h1>
+
+<% if (eligibleApps.length) { %>
+  <div class="card shadow-sm border-0 p-4 mb-4">
+    <h2 class="h6 fw-bold mb-3">Rate a Startup</h2>
+    <form action="/students/<%= studentId %>/reviews" method="POST" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small">Gig</label>
+        <select name="gigId" class="form-select form-select-sm" onchange="document.getElementById('startupIdField').value=this.selectedOptions[0].dataset.startup">
+          <% eligibleApps.forEach(app => { %>
+            <option value="<%= app.gigId._id %>" data-startup="<%= app.startupId._id %>"><%= app.gigId.title %> — <%= app.startupId.name %></option>
+          <% }) %>
+        </select>
+        <input type="hidden" name="startupId" id="startupIdField" value="<%= eligibleApps[0].startupId._id %>" />
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small">Rating</label>
+        <select name="rating" class="form-select form-select-sm">
+          <option value="5">5 &#9733;</option>
+          <option value="4">4 &#9733;</option>
+          <option value="3">3 &#9733;</option>
+          <option value="2">2 &#9733;</option>
+          <option value="1">1 &#9733;</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small">Comment</label>
+        <input type="text" name="comment" class="form-control form-control-sm" placeholder="Clear specs & fast escrow payout" required />
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary btn-sm w-100">Submit</button>
+      </div>
+    </form>
+  </div>
+<% } %>
+
+<div class="card shadow-sm border-0 p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <h2 class="h6 fw-bold mb-0">Reviews Received (<%= reviews.length %>) &bull; Avg &#9733; <%= student.averageRating || 'N/A' %></h2>
+    <div class="btn-group btn-group-sm">
+      <a href="/students/<%= studentId %>/reviews" class="btn btn-outline-secondary <%= !ratingFilter ? 'active' : '' %>">All</a>
+      <% [5, 4, 3, 2, 1].forEach(r => { %>
+        <a href="/students/<%= studentId %>/reviews?rating=<%= r %>" class="btn btn-outline-secondary <%= ratingFilter === r ? 'active' : '' %>"><%= r %>&#9733;</a>
+      <% }) %>
+    </div>
+  </div>
+  <% if (!reviews.length) { %>
+    <p class="text-muted small mb-0">No reviews matching this filter.</p>
+  <% } %>
+  <% reviews.forEach(r => { %>
+    <div class="border-bottom pb-2 mb-2">
+      <div class="d-flex justify-content-between">
+        <strong><%= r.gigId?.title || 'Gig' %></strong>
+        <span class="text-warning fw-bold">&#9733; <%= r.rating %>/5</span>
+      </div>
+      <p class="small mb-1"><%= r.comment %></p>
+      <small class="text-muted">From <%= r.startupId?.name || 'Startup' %></small>
+    </div>
+  <% }) %>
+</div>

@@ -1,0 +1,26 @@
+<% layout('layouts/boilerplate.ejs') %>
+<div class="dashboard-shell">
+  <aside class="sidebar-card">
+    <h5 class="fw-bold mb-1"><%= startup.name %></h5>
+    <div class="small text-muted mb-2"><%= startup.industry || 'Technology' %> &bull; &#9733; <%= startup.averageRating || 'N/A' %></div>
+    <p class="small text-muted mb-2"><%= startup.email %></p>
+    <% if (isOwner) { %>
+      <a href="/startups/<%= startupId %>/editProfile" class="btn btn-outline-primary btn-sm w-100 mb-2">Edit Profile</a>
+    <% } %>
+    <nav>
+      <ul>
+        <li><a href="/startups/<%= startupId %>">Overview</a></li>
+        <li><a href="/startups/<%= startupId %>/gigs">Gigs</a></li>
+        <% if (isOwner) { %>
+          <li><a href="/startups/<%= startupId %>/gigcreate">Post New Gig</a></li>
+          <li><a href="/startups/<%= startupId %>/applications">Applications</a></li>
+          <li><a href="/startups/<%= startupId %>/submissions">Submissions</a></li>
+          <li><a href="/payments">Escrow Wallet</a></li>
+          <li><a href="/messages">Messages</a></li>
+          <li><a href="/startups/<%= startupId %>/reviews">Reviews</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </aside>
+  <main><%- body %></main>
+</div>

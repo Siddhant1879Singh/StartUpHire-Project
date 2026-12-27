@@ -1,0 +1,45 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 fw-bold mb-0">Students</h1>
+    <small class="text-muted"><%= pagination.total %> student builders</small>
+  </div>
+  <form method="GET" action="/students/all" class="d-flex gap-2">
+    <select name="skill" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">All Skills</option>
+      <% skillsList.forEach(s => { %>
+        <option value="<%= s %>" <%= selectedSkill === s ? 'selected' : '' %>><%= s %></option>
+      <% }) %>
+    </select>
+  </form>
+</div>
+
+<div class="row g-3 mb-4">
+  <% students.forEach(student => { %>
+    <div class="col-md-6 col-lg-4">
+      <div class="gig-card">
+        <div class="d-flex justify-content-between mb-1">
+          <strong class="h6 mb-0"><%= student.name %></strong>
+          <span class="text-warning fw-semibold small">&#9733; <%= student.averageRating || 'New' %></span>
+        </div>
+        <div class="small text-muted mb-2"><%= student.institute || 'NIT Warangal' %></div>
+        <div class="flex-grow-1 mb-2">
+          <% (student.skills || []).slice(0, 5).forEach(s => { %>
+            <span class="skill-badge"><%= s %></span>
+          <% }) %>
+        </div>
+        <a href="/students/<%= student._id %>" class="btn btn-sm btn-outline-primary">View Profile</a>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<% if (pagination.totalPages > 1) { %>
+  <nav>
+    <ul class="pagination justify-content-center">
+      <li class="page-item <%= pagination.page <= 1 ? 'disabled' : '' %>"><a class="page-link" href="/students/all?page=<%= pagination.page - 1 %>&skill=<%= encodeURIComponent(selectedSkill) %>">Prev</a></li>
+      <li class="page-item disabled"><span class="page-link">Page <%= pagination.page %> / <%= pagination.totalPages %></span></li>
+      <li class="page-item <%= pagination.page >= pagination.totalPages ? 'disabled' : '' %>"><a class="page-link" href="/students/all?page=<%= pagination.page + 1 %>&skill=<%= encodeURIComponent(selectedSkill) %>">Next</a></li>
+    </ul>
+  </nav>
+<% } %>

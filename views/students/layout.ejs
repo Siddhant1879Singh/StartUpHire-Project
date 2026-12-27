@@ -1,0 +1,24 @@
+<% layout('layouts/boilerplate.ejs') %>
+<div class="dashboard-shell">
+  <aside class="sidebar-card">
+    <h5 class="fw-bold mb-1"><%= student.name %></h5>
+    <div class="small text-muted mb-2"><%= student.institute || 'Student' %> &bull; &#9733; <%= student.averageRating || 'N/A' %></div>
+    <p class="small text-muted mb-2"><%= student.email %></p>
+    <% if (isOwner) { %>
+      <a href="/students/<%= studentId %>/editProfile" class="btn btn-outline-primary btn-sm w-100 mb-2">Edit Profile</a>
+    <% } %>
+    <nav>
+      <ul>
+        <li><a href="/students/<%= studentId %>">Overview</a></li>
+        <% if (isOwner) { %>
+          <li><a href="/students/<%= studentId %>/applications">Applications</a></li>
+          <li><a href="/students/<%= studentId %>/submissions">Submissions</a></li>
+          <li><a href="/payments">Escrow Wallet</a></li>
+          <li><a href="/messages">Messages</a></li>
+          <li><a href="/students/<%= studentId %>/reviews">Reviews</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </aside>
+  <main><%- body %></main>
+</div>

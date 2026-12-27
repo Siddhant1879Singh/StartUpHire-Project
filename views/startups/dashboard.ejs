@@ -1,0 +1,60 @@
+<% layout('startups/layout.ejs') %>
+
+<div class="card shadow-sm border-0 p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h3 fw-bold mb-1"><%= startup.name %></h1>
+      <p class="text-muted mb-2"><%= startup.industry %> &bull; <%= startup.email %></p>
+      <p class="mb-0"><%= startup.description || 'No description added yet.' %></p>
+    </div>
+    <% if (isOwner) { %>
+      <a href="/startups/<%= startupId %>/gigcreate" class="btn btn-primary">+ Post Gig</a>
+    <% } %>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Total Gigs</div>
+      <div class="stat-value"><%= summary.gigsCount %></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Applications</div>
+      <div class="stat-value"><%= summary.applicationsCount %></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Escrow Held</div>
+      <div class="stat-value text-primary">&#8377;<%= summary.escrowHeld.toLocaleString() %></div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="small text-muted">Paid Out</div>
+      <div class="stat-value text-success">&#8377;<%= summary.totalReleased.toLocaleString() %></div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0 p-4">
+  <h2 class="h6 fw-bold mb-3">Recent Gigs</h2>
+  <% if (!recentGigs.length) { %>
+    <p class="text-muted small mb-0">No gigs posted yet.</p>
+  <% } else { %>
+    <div class="list-group list-group-flush">
+      <% recentGigs.forEach(g => { %>
+        <a href="/startups/<%= startupId %>/gigs/<%= g._id %>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+          <div>
+            <strong><%= g.title %></strong>
+            <div class="small text-muted"><%= g.applicationCount || 0 %> applicants &bull; &#8377;<%= g.budget.toLocaleString() %></div>
+          </div>
+          <span class="status-badge status-<%= g.status %>"><%= g.status.replace('_', ' ') %></span>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>

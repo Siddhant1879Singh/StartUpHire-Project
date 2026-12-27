@@ -1,0 +1,28 @@
+<% layout('startups/layout.ejs') %>
+<h1 class="h4 fw-bold mb-3">Submitted Deliverables</h1>
+<div class="card shadow-sm border-0">
+  <div class="list-group list-group-flush">
+    <% if (!submissions.length) { %>
+      <div class="p-4 text-center text-muted">No submissions yet.</div>
+    <% } %>
+    <% submissions.forEach(s => { %>
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-1"><%= s.gigId?.title || 'Gig' %></h6>
+            <div class="small text-muted">By <%= s.studentId?.name || 'Student' %> &bull; <%= new Date(s.submittedAt).toLocaleString() %></div>
+            <% if (s.notes) { %><p class="small mb-1 mt-1"><%= s.notes %></p><% } %>
+            <a href="<%= s.fileUrl %>" target="_blank" class="small">Open Deliverable &nearr;</a>
+          </div>
+          <div class="d-flex flex-column align-items-end gap-2">
+            <span class="status-badge status-<%= s.status %>"><%= s.status.replace('_', ' ') %></span>
+            <form action="/startups/<%= startupId %>/submissions/<%= s._id %>/status" method="POST" class="d-flex gap-1">
+              <button name="status" value="approved" class="btn btn-sm btn-success">Approve</button>
+              <button name="status" value="revision_requested" class="btn btn-sm btn-outline-warning">Request Revision</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
